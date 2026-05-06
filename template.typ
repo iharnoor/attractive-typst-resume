@@ -1,119 +1,109 @@
-#let contact(text: "", link: none) = {
-  (text: text, link: link)
-}
-
-#let subSection(title: "", titleEnd: none, subTitle: none, subTitleEnd: none, content: []) = {
-  (title: title, titleEnd: titleEnd, subTitle: subTitle, subTitleEnd: subTitleEnd, content: content)
-}
-
-#let section(title: "", content: subSection()) = {
-  (title: title, content: content)
-}
+// template.typ
+// A template for a professional two-column resume
 
 #let project(
-  theme: rgb("#4273B0"),
+  theme: rgb("#0F83C0"),
   name: "",
-  email: none,
-  title: none,
-  contact: ((text: [], link: "")),
-  skills: (
-    languages: ()
-  ),
-  main: (
-    (title: "", content: [])
-  ),
+  title: "",
+  contact: (),
+  main: (),
   sidebar: (),
-  body) = {
+  body
+) = {
+  set page(
+    margin: (left: 10mm, right: 10mm, top: 15mm, bottom: 15mm),
+  )
+  set text(font: "Mulish", size: 10pt)
 
-  let backgroundTitle(content) = {
-    align(center, box(fill: theme, text(white, size: 1.25em, weight: "bold", upper(content)), width: 1fr, inset: 0.3em))
-  }
-
-  let secondaryTitle(content) = {
-    text(weight: "bold", size: 1.125em, upper(content))
-  }
-
-  let italicColorTitle(content) = {
-    text(weight: "bold", style: "italic", size: 1.125em, theme, content)
-  }
-
-
-  let formattedName = block(upper(text(2.5em, weight: "bold", theme, name)))
-
-  let contactLine = contact.map(c => {
-    if c.link == none [
-      #c.text
-    ] else [
-      #link(c.link, text(theme, c.text))
+  // Header
+  grid(
+    columns: (auto, 1fr),
+    column-gutter: 20pt,
+    [
+      #text(size: 24pt, weight: "bold", fill: theme, name) \
+      #v(2pt)
+      #text(size: 14pt, weight: "medium", fill: theme.lighten(20%), title)
+    ],
+    align(right + bottom)[
+      #set text(size: 9pt)
+      #contact.join("  |  ")
     ]
-  }).join(" • ")
+  )
 
-  align(center)[
-    #formattedName
-    #contactLine
-  ]
-  
-  set par(justify: true)
+  v(10pt)
+  line(length: 100%, stroke: 1pt + theme)
+  v(10pt)
 
-  let formattedLanguageSkills = [
-    #text(skills.languages.join(" • "))
-  ]
+  // Body layout: Main (left) and Sidebar (right)
+  grid(
+    columns: (2fr, 1fr),
+    column-gutter: 20pt,
+    [
+      // Main content
+      #for sec in main {
+        sec
+      }
+    ],
+    [
+      // Sidebar content
+      #for sec in sidebar {
+        sec
+      }
+    ]
+  )
+}
 
-  let createLeftRight(left: [], right: none) = {
-    if (right == none) { 
-      align(start, text(left))
-    } else {
-      grid(
-        columns: (1fr, 1fr),
-        align(start, text(left)),
-        align(end, right),
-      )
-    } 
+#let contact(text: "", url: none) = {
+  if url != none {
+    link(url)[#text]
+  } else {
+    text
   }
+}
 
-//  let parseContentList(contentList) = {
-//    if contentList.format == "bulletJoin" [
-//      #text(contentList.content.join(" • "))
-//    ] else if contentList.format == "bulletList" [
-//      #contentList.content.map(c => list(c)).join()
-//    ]
-//  }
+#let section(title: "", content: []) = {
+  v(10pt)
+  text(size: 12pt, weight: "bold", fill: rgb("#333"), upper(title))
+  v(2pt)
+  line(length: 100%, stroke: 0.5pt + gray)
+  v(5pt)
+  content
+}
 
-  let parseSubSections(subSections) = {
-    subSections.map(s => {
-      [
-        #createLeftRight(
-          left: secondaryTitle(s.title),
-          right: if s.titleEnd != none { 
-            italicColorTitle(s.titleEnd)
-          }
-        )
-        #if s.subTitle != none or s.subTitleEnd != none [
-          #text(
-            top-edge: 0.2em,
-            createLeftRight(
-              left: italicColorTitle(s.subTitle),
-              right: s.subTitleEnd
-            ),
-          )
-        ]
-        #s.content
-      ]
-    }).join()
+#let subSection(
+  title: "",
+  titleEnd: "",
+  subTitle: "",
+  subTitleEnd: "",
+  content: none
+) = {
+  v(5pt)
+  grid(
+    columns: (1fr, auto),
+    text(weight: "bold", title),
+    text(style: "italic", titleEnd)
+  )
+  if subTitle != "" or subTitleEnd != "" {
+    grid(
+      columns: (1fr, auto),
+      text(subTitle),
+      text(style: "italic", size: 9pt, subTitleEnd)
+    )
   }
-
-  let parseSection(section) = {
-    section.map(m => {
-      [
-        #backgroundTitle(m.title)
-        #parseSubSections(m.content)
-      ]
-    }).join()
+  v(2pt)
+  if content != none {
+    content
   }
+  v(5pt)
+}
 
-  let mainSection = parseSection(main)
-  let sidebarSection = parseSection(sidebar)
-
-
-  mainSection
+#let list(..items) = {
+  for item in items.pos() {
+    grid(
+      columns: (10pt, 1fr),
+      [•],
+      item
+    )
+    v(2pt)
+  }
 }

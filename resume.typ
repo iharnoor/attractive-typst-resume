@@ -1,108 +1,142 @@
 #import "template.typ": *
 
-#set page(
-  margin: (
-    left: 8mm,
-    right: 8mm,
-    top: 8mm,
-    bottom: 8mm
-  ),
-)
-
-#set text(font: "Mulish")
-
 #show: project.with(
   theme: rgb("#0F83C0"),
-  name: "Harnoor Singh",
+  name: "Ruchira Shah",
+  title: "PMP Certified | MBA | AI-Powered Project Manager",
   contact: (
-    contact(
-      text: "LinkedIn://iharnoor",
-      link: "https://www.linkedin.com/in/iharnoor"
-    ),
-    contact(
-      text: "Github://iharnoor",
-      link: "https://www.github.com/iharnoor"
-    ),
-    contact(
-      text: "singhinusa.dev",
-      link: "https://singhinusa.dev"
-    ),
-    contact(
-      text: "email@example.com",
-      link: "mailto:email@example.com"
-    )
+    contact(text: "640-267-5118", url: "tel:640-267-5118"),
+    contact(text: "shahruchira17@gmail.com", url: "mailto:shahruchira17@gmail.com"),
+    contact(text: "LinkedIn", url: "https://linkedin.com/in/ruchirashahmbapmp"),
+    contact(text: "Somerset, NJ, USA"),
   ),
   main: (
     section(
-      title: "Experience",
-      content: (
-        subSection(
-          title: "Microsoft Corp.",
-          titleEnd: "Atlanta, GA",
-          subTitle: "Software Engineer",
-          subTitleEnd: "(July 2022 – April 2025)",
-          content: [
-            *AI / Applied ML (Microsoft Security)*
-            #list(
-              [Architected and implemented *AI-driven query translation (NL2KQL)* using *Vector Databases and Retrieval-Augmented Generation (RAG)* pipelines, enabling natural-language security analytics over structured telemetry.],
-              [Owned the *end-to-end design, implementation, and validation* of AI-enhanced workflows, partnering with security engineers and PMs to ensure *correctness, scalability, and production readiness*.],
-              [Led experimentation and *prompt optimization strategies* to improve query accuracy and system reliability in production security environments.],
-              [*Technologies:* LLM-based APIs, RAG Pipelines, Vector Databases, NL2KQL, Security Analytics]
-            )
-            *Mobile Engineering / Platform (Microsoft Defender)*
-            #list(
-              [Led the design and development of *end-to-end native test frameworks* for Microsoft Defender *Android and iOS*, *doubling release velocity (2× faster)* while improving regression coverage and reliability.],
-              [Built and maintained *native mobile testing infrastructure*, enabling faster iteration cycles and reducing production regressions across multiple Defender releases.],
-              [Collaborated with cross-platform mobile teams to integrate testing pipelines into CI/CD workflows.],
-              [*Technologies:* Android, iOS, Native Testing Frameworks, Automated Testing, CI/CD]
-            )
-            *Cross-Functional / Developer Advocacy*
-            #list(
-              [Partnered with the *Microsoft Designer* team as a creative collaborator, contributing to *go-to-market strategy* and producing technical marketing content, for my YouTube channel Singh in USA (*1M+ subscribers*).]
-            )
-          ],
-        ),
-        subSection(
-          title: "NCR (National Cash Register)",
-          titleEnd: "Atlanta, GA",
-          subTitle: "Software Engineer",
-          subTitleEnd: "(July 2020 – July 2022)",
-          content: list(
-            [Contributed to NCR Silver POS Android application, working within a *1M+ LOC* codebase spanning *19 modules* and serving hundreds of thousands of global users.],
-            [Served as *Atlanta team lead and Scrum Master*, coordinating execution for *11 engineers and QA members*, driving sprint planning, delivery, and cross-team alignment.],
-            [Engineered production features using *Dagger2, RxJava, Kotlin Multiplatform, and C++*, including cross-platform shared libraries for business-critical workflows.],
-            [Designed and implemented instrumentation and unit testing frameworks using *Espresso, Mockito, and JUnit*, improving stability and reducing post-release defects.],
-            [Acted as a technical interviewer and campus recruiter, representing NCR at university engineering fairs and contributing to intern hiring pipelines.],
-            [*Technologies:* Android, Kotlin, RxJava, Dagger2, C++, Espresso, Mockito, JUnit]
-          ),
-        ),
-        subSection(
-          title: "Panasonic Automotive",
-          titleEnd: "Peachtree City, GA",
-          subTitle: "Systems Engineering Intern",
-          subTitleEnd: "(May 2017 – May 2018)",
-          content: list(
-            [Built an Android-based infotainment simulation app replicating Panasonic's in-car entertainment system, reducing developer onboarding and use-case understanding time by ~2×.]
-          ),
-        ),
-      ),
+      title: "Professional Summary",
+      content: [
+        Certified Project Management Professional (PMP) and MBA with over 15 years of progressive experience leading complex, high‑stakes projects across government, technology, finance, retail and real‑estate sectors. Demonstrated expertise in AI‑driven project delivery, stakeholder engagement, and cross‑functional team leadership.
+      ]
     ),
     section(
-      title: "Education",
-      content: (
-        subSection(
-          title: "Georgia State University",
-          titleEnd: "Atlanta, GA",
-          subTitle: "BS & MS in Computer Science",
-          subTitleEnd: "(2016 – 2020)",
-          content: [
-            *summa cum laude* | GPA: 4.0\
-            President's List, Honors College
-          ],
-        ),
-      ),
-    )
+      title: "Professional Experience",
+      content: [
+        #subSection(
+          title: "Project Manager",
+          titleEnd: "Remote",
+          subTitle: "ARC HOMEZ",
+          subTitleEnd: "(Jan 2025 – Present)",
+          content: list(
+            [Led full property lifecycle management, increasing revenue by 22% through AI-powered market analysis and strategic growth initiatives.],
+            [Architected and deployed automated guest communication workflows and AI-driven 24/7 support systems, reducing manual response times by 85%.],
+            [Managed diverse multi-vendor teams using AI scheduling and resource allocation tools, reducing maintenance costs by 15%.],
+            [Oversaw end-to-end financial planning using AI predictive modeling for demand forecasting, dynamic pricing, and budget management.],
+            [Monitored real-time portfolio KPIs, occupancy rates, and financial health through AI analytics dashboards.]
+          )
+        )
+        #subSection(
+          title: "Program Manager – Consultant",
+          titleEnd: "Trenton, NJ",
+          subTitle: "New Jersey State Parole Board",
+          subTitleEnd: "(2021 – 2024)",
+          content: list(
+            [Served as program liaison to Federal, state, and local government officials and service providers, facilitating seamless inter-agency collaboration.],
+            [Managed multiple concurrent projects up to \$5M, identified and mitigated risks, and tracked schedule and cost performance.],
+            [Provided end-to-end business analysis covering requirements, success criteria, milestones, KPIs, and Work Breakdown Structures.],
+            [Drove PM process improvements by introducing a new business case template that enhanced project visibility for executive decision-making.],
+            [Leveraged AI tools including the NJ AI Assistant to improve operational efficiency and data analysis workflows.]
+          )
+        )
+        
+        // Pushing the following experience to page 2
+        #v(180pt)
+        
+        #subSection(
+          title: "Project Manager",
+          titleEnd: "Edison, NJ",
+          subTitle: "Kaizen Technologies",
+          subTitleEnd: "(2016 – 2019)",
+          content: list(
+            [Managed cross-departmental coordination for global instructor-led and online training programs executed successfully, on time, and within scope.],
+            [Gathered project information, initiated kick-off meetings, and ensured all stakeholders understood project scope and success criteria.],
+            [Responsible for end-to-end event planning and logistics execution for all instructor-led programs.],
+            [Analyzed instructional problems and training gaps, determining goals aligned with organizational capability-building strategies.]
+          )
+        )
+        #subSection(
+          title: "Project Manager – Private Consultant",
+          titleEnd: "Princeton, NJ",
+          subTitle: "Zirtual Inc",
+          subTitleEnd: "(2013 – 2015)",
+          content: list(
+            [Led small to medium-scale projects to validate needs and define success criteria for all stakeholders involved.],
+            [Served as the primary liaison between business units and technical staff for a major enterprise-wide overhaul of the IVR system.],
+            [Gathered business requirements through interviews and workshops; documented rules and detailed process flows.],
+            [Assisted in developing use cases, storyboards, and functional specifications to guide technical development teams.]
+          )
+        )
+        #subSection(
+          title: "Procurement Project Manager",
+          titleEnd: "Roselle Park, NJ",
+          subTitle: "Patel Consulting",
+          subTitleEnd: "(2011 – 2013)",
+          content: list(
+            [Transformed work plans and staffing structures for project execution phases, ensuring efficient resource utilization.],
+            [Monitored Quality Assurance, Merchandising, and Inventory Control to maintain operational standards.],
+            [Analyzed historical and market pricing data to support development of commodity budgets and procurement strategies.],
+            [Supervised buyers and expediters, overseeing all home office and jobsite procurement activities for Power Projects.]
+          )
+        )
+        #subSection(
+          title: "Relationship Banker",
+          titleEnd: "Greater Chicago Area",
+          subTitle: "Bank of America",
+          subTitleEnd: "(2008 – 2010)",
+          content: list(
+            [Engaged customers to build relationships, uncover financial needs, and deliver tailored recommendations.],
+            [Implemented targeted sales activities to achieve revenue objectives and expand customer base.],
+            [Partnered with Financial Advisors and Mortgage Bankers to provide specialized financial guidance.]
+          )
+        )
+      ]
+    ),
   ),
-  sidebar: (),
+  sidebar: (
+    section(
+      title: "Technical Competencies",
+      content: [
+        *Tools:* MS Project, Jira, Gantt, WBS, Teams, SharePoint\
+        *AI & Analytics:* AI Market Analysis, PMI Infinity, NJ AI Assistant, Predictive Modeling\
+        *Methodologies:* Agile, Scrum, Risk Management, Change Control
+      ]
+    ),
+    section(
+      title: "Education & Certifications",
+      content: list(
+        [**PMP** – Project Management Institute],
+        [**MBA** – Schiller International University],
+        [**GenAI / Prompt Eng** – PMI Certifications]
+      )
+    ),
+    section(
+      title: "Awards",
+      content: list(
+        [PMI-NJ Volunteer of the Month (Feb 2022)],
+        [Certificate of Appreciation – NJ SPB (2022, 2023)]
+      )
+    ),
+    section(
+      title: "Volunteer Work",
+      content: [
+        *PMI NJ Chapter:* Volunteer (2016 – Present). Dedicated contributor to chapter initiatives.
+      ]
+    ),
+    section(
+      title: "Status",
+      content: [
+        US Citizen\
+        Available for Opportunities\
+        PMI Member (NJ Chapter)
+      ]
+    )
+  )
 )
-
