@@ -9,10 +9,22 @@
   ),
 )
 
-#set text(font: "Mulish")
+#set text(font: "Mulish", size: 10.5pt)
+
+// Spacing tuning: fills one page with top and bottom whitespace balanced.
+#set par(leading: 0.7em, spacing: 0.78em)
+#set list(spacing: 0.68em, indent: 0.5em, body-indent: 0.4em)
+
+// Personal contact details are injected at build time so they never live in git.
+//   typst compile --input email=... --input phone=... resume.typ
+// See build-private.sh (gitignored).
+#let themeColor = rgb("#0F83C0")
+
+#let privateEmail = sys.inputs.at("email", default: "email@example.com")
+#let privatePhone = sys.inputs.at("phone", default: none)
 
 #show: project.with(
-  theme: rgb("#0F83C0"),
+  theme: themeColor,
   name: "Harnoor Singh",
   contact: (
     contact(
@@ -28,14 +40,30 @@
       link: "https://singhinusa.dev"
     ),
     contact(
-      text: "email@example.com",
-      link: "mailto:email@example.com"
-    )
+      text: privateEmail,
+      link: "mailto:" + privateEmail
+    ),
+    ..if privatePhone != none {
+      (contact(text: privatePhone, link: "tel:" + privatePhone),)
+    } else { () }
   ),
   main: (
     section(
       title: "Experience",
       content: (
+        subSection(
+          title: "HydraDB",
+          titleEnd: "San Francisco, CA",
+          subTitle: "Developer Relations Engineer",
+          subTitleEnd: "(March 2026 – Present)",
+          content: list(
+            [Built and shipped *two products on HydraDB*, #link("https://budgetsf.com")[#text(themeColor, weight: "bold")[budgetsf.com]] and #link("https://skillmake.xyz")[#text(themeColor, weight: "bold")[skillmake.xyz]], that became the platform's flagship reference apps and drew *100K+ visitors*.],
+            [Ran *10+ developer hackathons* end to end, covering format, technical content, live builder support, and judging.],
+            [Brought in *100+ builders* who shipped real projects on HydraDB and became its earliest advocates.],
+            [Gathered feedback at every event and turned it into prioritized product and developer experience improvements.],
+            [Dogfooded the platform through my own launches, catching API and docs gaps before customers hit them.]
+          ),
+        ),
         subSection(
           title: "Microsoft Corp.",
           titleEnd: "Atlanta, GA",
